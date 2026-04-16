@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Aerobic Compost Bin | Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* تعديل الألوان فقط */
+            --logo-green: #6f4e37;      /* اللون البني المتوسط للأزرار */
+            --logo-brown: #3d2b1f;      /* اللون البني الغامق للعناوين */
+            --light-beige: #e9e0d3;     /* الخلفية الترابية */
+            --dark-text: #2b1d12;       /* لون النصوص */
+            --white: #ffffff;
+            --accent-color: #967969;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* 1. Splash Screen Animation */
+        #splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: var(--white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            transition: opacity 1s ease-out, visibility 1s;
+        }
+
+        #splash-screen img {
+            max-width: 80%;
+            max-height: 80vh;
+            object-fit: contain;
+            opacity: 0;
+            animation: fadeInLogo 2s forwards, floatEffect 3s ease-in-out infinite 2s;
+        }
+
+        @keyframes fadeInLogo {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* 2. Floating Animation (For Tool Cards) */
+        @keyframes floatEffect {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: rgba(255, 255, 255, 0.95);
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            z-index: 999;
+        }
+
+        .nav-logo { display: flex; align-items: center; gap: 12px; }
+        .nav-logo img { height: 55px; }
+        .nav-title { font-weight: 800; color: var(--logo-brown); font-size: 1.4rem; text-transform: uppercase; }
+
+        nav ul { display: flex; list-style: none; gap: 30px; }
+        nav ul li a { text-decoration: none; color: var(--dark-text); font-weight: 600; text-transform: uppercase; font-size: 0.9rem; transition: color 0.3s; }
+        nav ul li a:hover { color: var(--logo-green); }
+
+        /* Sections Styling */
+        section {
+            padding: 140px 8% 100px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+            font-size: 3rem;
+            color: var(--logo-brown);
+            font-weight: 700;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--logo-green);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Home Section */
+        #home {
+            background: var(--light-beige);
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .problem-content { flex: 1; }
+        .video-container {
+            flex: 1.3;
+            aspect-ratio: 16 / 9;
+            background: #000;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+            border: 5px solid var(--white);
+        }
+
+        /* Tools Section */
+        #tools { background: var(--light-beige); }
+        .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 35px; }
+        
+        .tool-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            border: 1px solid #f1f1f1;
+            animation: floatEffect 4s ease-in-out infinite;
+        }
+        .tool-card:nth-child(even) { animation-delay: 0.5s; animation-duration: 5s; }
+        .tool-card img { width: 110px; height: 110px; object-fit: contain; margin-bottom: 30px; }
+
+        /* Readings Section */
+        #readings { background: var(--light-beige); }
+        
+        .status-alert {
+            background: var(--logo-green); color: white; padding: 15px; border-radius: 12px;
+            margin-bottom: 30px; text-align: center; font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .gauges-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin-bottom: 40px;
+        }
+
+        .gauge-item {
+            background: var(--white); padding: 30px; border-radius: 25px;
+            text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .gauge-number { font-size: 2.8rem; font-weight: 800; color: var(--logo-green); margin: 10px 0; }
+
+        .controls-area {
+            text-align: center; margin: 40px 0; padding: 30px;
+            background: rgba(0,0,0,0.03); border-radius: 25px;
+        }
+
+        .btn-action {
+            padding: 15px 35px; border: none; border-radius: 12px;
+            font-weight: 700; cursor: pointer; transition: 0.3s;
+            margin: 10px; background: var(--logo-brown); color: white;
+        }
+        .btn-action:hover { transform: scale(1.05); background: var(--logo-green); }
+        .btn-action.active { background: #d90429; }
+
+        .impact-box {
+            background: var(--logo-brown); color: white; padding: 40px;
+            border-radius: 25px; text-align: center; margin-top: 40px;
+        }
+        .impact-count { font-size: 3.5rem; font-weight: 800; color: var(--accent-color); }
+
+        /* Footer & Contact Animation */
+        footer {
+            background-color: var(--logo-brown);
+            color: var(--white);
+            padding: 100px 10% 50px;
+            text-align: center;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 50px;
+            margin: 50px 0;
+            font-size: 1.3rem;
+        }
+
+        .contact-item a {
+            color: var(--white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 20px;
+            border-radius: 12px;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), color 0.3s;
+        }
+
+        .contact-item a:hover {
+            transform: translateY(-10px);
+            color: var(--accent-color);
+        }
+
+        /* Media Queries for Responsiveness */
+        @media (max-width: 1024px) {
+            #home { flex-direction: column; text-align: center; padding-top: 120px; }
+            .section-title { font-size: 2.5rem; }
+        }
+
+        @media (max-width: 768px) {
+            nav { height: auto; padding: 10px 5%; flex-direction: column; gap: 10px; }
+            nav ul { gap: 15px; }
+            section { padding: 100px 5% 60px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="splash-screen">
+        <img src="logo.png" alt="Smart Aerobic Compost Bin Logo">
+    </div>
+
+    <nav>
+        <div class="nav-logo">
+            <img src="logo.png" alt="Logo">
+            <span class="nav-title">Smart Compost</span>
+        </div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#tools">Tools</a></li>
+            <li><a href="#readings">Readings</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="home">
+        <div class="problem-content">
+            <h1 style="font-size: 3.8rem; color: var(--logo-brown); margin-bottom: 25px; line-height: 1.2;">The Methane<br>Crisis</h1>
+            <p style="font-size: 1.25rem; line-height: 2; color: var(--dark-text); max-width: 600px;">
+                Organic waste in traditional landfills decomposes anaerobically, creating <strong>Methane (CH4)</strong>—a greenhouse gas 25x more potent than CO2. 
+                Our solution uses a smart **Aerobic Environment** to eliminate methane emissions, turning waste into nutrient-rich soil automatically.
+            </p>
+        </div>
+        <div class="video-container">
+            <video autoplay muted loop playsinline controls style="width: 100%; height: 100%; object-fit: cover;">
+                <source src="video.mp4" type="video/mp4">
+            </video>
+        </div>
+    </section>
+
+    <section id="tools">
+        <h2 class="section-title">Hardware Intelligence</h2>
+        <div class="tools-grid">
+            <div class="tool-card">
+                <img src="esp32.png" alt="ESP32">
+                <h3>ESP32 Microcontroller</h3>
+                <p>The core IoT brain managing sensor inputs and hosting this live web dashboard via Wi-Fi.</p>
+            </div>
+            <div class="tool-card">
+                <img src="mq4.png" alt="MQ-4">
+                <h3>MQ-4 Methane Sensor</h3>
+                <p>Constantly monitors Methane (CH4) levels to verify the aerobic integrity of the process.</p>
+            </div>
+            <div class="tool-card">
+                <img src="ds18b20.png" alt="DS18B20">
+                <h3>DS18B20 Temperature</h3>
+                <p>Waterproof probe tracking internal heat to confirm active microbial decomposition.</p>
+            </div>
+            <div class="tool-card">
+                <img src="moisture.png" alt="Capacitive Moisture">
+                <h3>Soil Moisture Sensor</h3>
+                <p>Capacitive technology ensures corrosion-free monitoring of ideal hydration levels.</p>
+            </div>
+            <div class="tool-card">
+                <img src="motor.png" alt="AC Motor">
+                <h3>220V AC Motor & Cap.</h3>
+                <p>Powers the automated mixing system, supported by an Ecofill WB100 capacitor for high starting torque.</p>
+            </div>
+            <div class="tool-card">
+                <img src="relay.png" alt="Relay Module">
+                <h3>Relay & L298N Modules</h3>
+                <p>Safe interface allowing the low-voltage ESP32 to control high-voltage AC motors and DC fans.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="readings">
+        <h2 class="section-title">Live Sensor Dashboard</h2>
+        
+        <div class="status-alert" id="status-display">SYSTEM STATUS: Healthy & Aerobic ✅</div>
+
+        <div class="gauges-grid">
+            <div class="gauge-item">
+                <h3>Methane (CH4)</h3>
+                <div class="gauge-number" id="m-val">0.02 <small>ppm</small></div>
+                <p style="color: var(--logo-green);">Safe Range</p>
+            </div>
+            <div class="gauge-item">
+                <h3>Temperature</h3>
+                <div class="gauge-number" id="t-val">55 <small>°C</small></div>
+                <p style="color: #a0522d;">Optimal Heat</p>
+            </div>
+            <div class="gauge-item">
+                <h3>Moisture</h3>
+                <div class="gauge-number" id="h-val">60 <small>%</small></div>
+                <p style="color: #8b4513;">Ideal Hydration</p>
+            </div>
+        </div>
+
+        <div class="controls-area">
+            <h3>Manual Control Override</h3>
+            <button class="btn-action" onclick="runDevice('motor', this)">Start Mixing Motor</button>
+            <button class="btn-action" onclick="runDevice('fan', this)">Activate Fan</button>
+        </div>
+
+        <div class="impact-box">
+            <h3>Methane Mitigation Tracker</h3>
+            <div class="impact-count" id="methane-val">0.850</div>
+            <p>Kilograms of <strong>Methane (CH4)</strong> prevented from release</p>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <h2 class="footer-title">Connect with Our Team</h2>
+        <div class="contact-info">
+            <div class="contact-item">
+                <a href="mailto:aerobiccompostbin77@gmail.com">
+                    <span>📧</span> aerobic compost bin
+                </a>
+            </div>
+            <div class="contact-item">
+                <a href="https://wa.me/201141825610" target="_blank">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12.011 2c-5.511 0-9.989 4.478-9.989 9.989 0 1.762.459 3.475 1.332 4.986L2 22l5.191-1.362a9.926 9.926 0 004.82 1.251c5.511 0 9.989-4.478 9.989-9.989S17.522 2 12.011 2zm4.786 14.129c-.214.604-1.236 1.154-1.696 1.231-.416.071-.956.126-2.833-.614-2.4-.947-3.953-3.38-4.072-3.539-.12-.159-.974-1.294-.974-2.47 0-1.176.614-1.753.834-1.992.219-.239.479-.299.639-.299.16 0 .319.001.459.008.146.006.343-.056.539.412.199.476.679 1.652.739 1.772.059.12.099.259.02.419-.079.159-.119.259-.239.399-.119.14-.251.312-.359.419-.12.12-.245.251-.106.49.139.239.617 1.018 1.325 1.647.91.811 1.674 1.06 1.914 1.179.239.12.379.099.519-.06.139-.159.599-.698.759-.938.16-.239.319-.199.539-.12.219.079 1.397.659 1.637.778.239.119.399.179.459.279.06.099.06.577-.154 1.181z"/></svg>
+                    01141825610
+                </a>
+            </div>
+        </div>
+        <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 50px 0;">
+        <p style="font-size: 0.95rem; opacity: 0.7;">© 2026 Smart Aerobic Compost Bin Project | Built by Nexus team</p>
+    </footer>
+
+    <script>
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const splash = document.getElementById('splash-screen');
+                splash.style.opacity = '0';
+                setTimeout(() => { splash.style.visibility = 'hidden'; }, 1000);
+            }, 6000); 
+        });
+
+        function runDevice(type, btn) {
+            btn.classList.toggle('active');
+            const status = document.getElementById('status-display');
+            if(btn.classList.contains('active')) {
+                btn.innerText = "Stop " + (type === 'motor' ? 'Mixing' : 'Fan');
+                status.innerText = "MANUAL OVERRIDE: " + (type === 'motor' ? 'Motor Running...' : 'Fan Active');
+                status.style.background = "#d90429";
+            } else {
+                btn.innerText = "Start " + (type === 'motor' ? 'Mixing Motor' : 'Activate Fan');
+                status.innerText = "SYSTEM STATUS: Healthy & Aerobic ✅";
+                status.style.background = "var(--logo-green)";
+            }
+        }
+
+        let m_saved = 0.850;
+        setInterval(() => {
+            m_saved += 0.001;
+            document.getElementById('methane-val').innerText = m_saved.toFixed(3);
+        }, 4000);
+    </script>
+</body>
+</html>
